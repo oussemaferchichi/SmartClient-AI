@@ -1,0 +1,134 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "SmartClient AI Dashboard";
+}
+
+<div class="dashboard-container">
+    <div class="header">
+        <h1>📊 SmartClient AI Dashboard</h1>
+        <p class="subtitle">AI-Powered Client Relationship Management</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card total">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <h3>@Model.DashboardStats.TotalClients</h3>
+                <p>Total Clients</p>
+            </div>
+        </div>
+        <div class="stat-card high-priority">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-content">
+                <h3>@Model.DashboardStats.HighPriorityClients</h3>
+                <p>High Priority</p>
+            </div>
+        </div>
+        <div class="stat-card medium-priority">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-content">
+                <h3>@Model.DashboardStats.MediumPriorityClients</h3>
+                <p>Medium Priority</p>
+            </div>
+        </div>
+        <div class="stat-card low-priority">
+            <div class="stat-icon">📌</div>
+            <div class="stat-content">
+                <h3>@Model.DashboardStats.LowPriorityClients</h3>
+                <p>Low Priority</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="toolbar">
+        <form method="get" class="search-form">
+            <input type="text" name="search" placeholder="Search by name, company, or keywords..." 
+                   value="@Model.SearchQuery" class="search-input">
+            <select name="priority" class="priority-select">
+                <option value="">All Priorities</option>
+                <option value="High" selected="@(Model.PriorityFilter == "High")">High Priority</option>
+                <option value="Medium" selected="@(Model.PriorityFilter == "Medium")">Medium Priority</option>
+                <option value="Low" selected="@(Model.PriorityFilter == "Low")">Low Priority</option>
+            </select>
+            <button type="submit" class="btn-search">🔍 Search</button>
+            <a href="/Index" class="btn-clear">Clear</a>
+        </form>
+        <a href="/Clients/Create" class="btn-primary">➕ Add New Client</a>
+    </div>
+
+    <!-- Clients Table -->
+    <div class="table-container">
+        @if (Model.Clients.Any())
+        {
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Company</th>
+                        <th>Email</th>
+                        <th>Priority</th>
+                        <th>Keywords</th>
+                        <th>Summary</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var client in Model.Clients)
+                    {
+                        <tr>
+                            <td><strong>@client.Name</strong></td>
+                            <td>@client.Company</td>
+                            <td>@client.Email</td>
+                            <td>
+                                <span class="priority-badge priority-@client.AiAnalysis?.Priority?.ToLower()">
+                                    @client.AiAnalysis?.Priority
+                                </span>
+                            </td>
+                            <td>
+                                <div class="keywords">
+                                    @if (client.AiAnalysis?.Keywords != null && client.AiAnalysis.Keywords.Any())
+                                    {
+                                        @foreach (var keyword in client.AiAnalysis.Keywords.Take(5))
+                                        {
+                                            <span class="keyword-tag">@keyword</span>
+                                        }
+                                    }
+                                </div>
+                            </td>
+                            <td class="summary-cell">
+                                @if (!string.IsNullOrEmpty(client.AiAnalysis?.Summary))
+                                {
+                                    <span title="@client.AiAnalysis.Summary">
+                                        @(client.AiAnalysis.Summary.Length > 100 
+                                            ? client.AiAnalysis.Summary.Substring(0, 100) + "..." 
+                                            : client.AiAnalysis.Summary)
+                                    </span>
+                                }
+                            </td>
+                            <td>@client.CreatedAt.ToString("MMM dd, yyyy")</td>
+                            <td class="actions-cell">
+                                <a href="/Clients/Details?id=@client.Id" class="btn-action" title="View Details">👁️</a>
+                                <a href="/Clients/Edit?id=@client.Id" class="btn-action" title="Edit">✏️</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@client.Id" style="display: inline;">
+                                    <button type="submit" class="btn-action btn-delete" onclick="return confirm('Are you sure you want to delete this client?');" title="Delete">🗑️</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-state">
+                <h3>No clients found</h3>
+                <p>Start by adding your first client to the system.</p>
+                <a href="/Clients/Create" class="btn-primary">➕ Add New Client</a>
+            </div>
+        }
+    </div>
+</div>

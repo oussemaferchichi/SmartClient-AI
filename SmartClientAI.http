@@ -1,0 +1,6 @@
+@SmartClientAI_HostAddress = http://localhost:5163
+
+GET {{SmartClientAI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

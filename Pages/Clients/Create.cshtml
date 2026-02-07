@@ -1,0 +1,76 @@
+@page
+@model SmartClientAI.Pages.Clients.CreateModel
+@{
+    ViewData["Title"] = "Create New Client";
+}
+
+<div class="form-container">
+    <div class="form-header">
+        <h1>➕ Create New Client</h1>
+        <p>Add client information and let AI analyze their profile</p>
+    </div>
+
+    <form method="post" class="client-form">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="form-section">
+            <h3>Basic Information</h3>
+            
+            <div class="form-group">
+                <label asp-for="Client.Name" class="form-label">Name *</label>
+                <input asp-for="Client.Name" class="form-control" placeholder="Enter client name" />
+                <span asp-validation-for="Client.Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Client.Email" class="form-label">Email *</label>
+                    <input asp-for="Client.Email" class="form-control" type="email" placeholder="client@example.com" />
+                    <span asp-validation-for="Client.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Client.Phone" class="form-label">Phone</label>
+                    <input asp-for="Client.Phone" class="form-control" type="tel" placeholder="+1 234 567 8900" />
+                    <span asp-validation-for="Client.Phone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Client.Company" class="form-label">Company</label>
+                <input asp-for="Client.Company" class="form-control" placeholder="Company name" />
+                <span asp-validation-for="Client.Company" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>AI Analysis Input</h3>
+            <p class="section-note">📝 Provide detailed notes or CV text for AI-powered analysis. The AI will generate a priority level, summary, and keywords based on this information.</p>
+            
+            <div class="form-group">
+                <label asp-for="Client.Notes" class="form-label">Notes / CV Text</label>
+                <textarea asp-for="Client.Notes" class="form-control form-textarea" rows="10" 
+                          placeholder="Enter client background, experience, skills, company information, or paste CV text here...&#10;&#10;Example:&#10;John is a senior software engineer with 10 years of experience in cloud architecture and microservices. Currently leading the platform team at TechCorp, he's interested in exploring AI integration for their enterprise solutions. Has expertise in AWS, Kubernetes, Python, and Java. Previously worked at Fortune 500 companies and has a strong track record in scaling systems."></textarea>
+                <span asp-validation-for="Client.Notes" class="text-danger"></span>
+            </div>
+
+            <div class="ai-notice">
+                <strong>🤖 AI will automatically:</strong>
+                <ul>
+                    <li>Classify client priority (High/Medium/Low)</li>
+                    <li>Generate a professional summary</li>
+                    <li>Extract important keywords</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">✨ Create Client & Analyze</button>
+            <a href="/Index" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

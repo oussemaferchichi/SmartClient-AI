@@ -1,0 +1,75 @@
+@page
+@model SmartClientAI.Pages.Clients.EditModel
+@{
+    ViewData["Title"] = "Edit Client";
+}
+
+<div class="form-container">
+    <div class="form-header">
+        <h1>✏️ Edit Client</h1>
+        <p>Update client information and re-run AI analysis</p>
+    </div>
+
+    <form method="post" asp-route-id="@Model.ClientId" class="client-form">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="form-section">
+            <h3>Basic Information</h3>
+            
+            <div class="form-group">
+                <label asp-for="ClientDto.Name" class="form-label">Name *</label>
+                <input asp-for="ClientDto.Name" class="form-control" />
+                <span asp-validation-for="ClientDto.Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="ClientDto.Email" class="form-label">Email *</label>
+                    <input asp-for="ClientDto.Email" class="form-control" type="email" />
+                    <span asp-validation-for="ClientDto.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ClientDto.Phone" class="form-label">Phone</label>
+                    <input asp-for="ClientDto.Phone" class="form-control" type="tel" />
+                    <span asp-validation-for="ClientDto.Phone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ClientDto.Company" class="form-label">Company</label>
+                <input asp-for="ClientDto.Company" class="form-control" />
+                <span asp-validation-for="ClientDto.Company" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>AI Analysis Input</h3>
+            <p class="section-note">📝 Modifying the notes will trigger AI re-analysis to update priority, summary, and keywords.</p>
+            
+            <div class="form-group">
+                <label asp-for="ClientDto.Notes" class="form-label">Notes / CV Text</label>
+                <textarea asp-for="ClientDto.Notes" class="form-control form-textarea" rows="10"></textarea>
+                <span asp-validation-for="ClientDto.Notes" class="text-danger"></span>
+            </div>
+
+            <div class="ai-notice">
+                <strong>🤖 AI will re-analyze if notes changed:</strong>
+                <ul>
+                    <li>Update client priority (High/Medium/Low)</li>
+                    <li>Generate new professional summary</li>
+                    <li>Extract updated keywords</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">💾 Save Changes</button>
+            <a href="/Index" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

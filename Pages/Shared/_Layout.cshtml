@@ -1,0 +1,64 @@
+@using Microsoft.AspNetCore.Identity
+@using SmartClientAI.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SmartClient AI</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a class="nav-brand" href="/">
+                    🤖 SmartClient AI
+                </a>
+                <div class="nav-links">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <a href="/Index" class="nav-link">Dashboard</a>
+                        <a href="/Clients/Create" class="nav-link">Add Client</a>
+                        <span class="nav-user">👤 @User.Identity!.Name</span>
+                        <form method="post" asp-page="/Account/Logout" style="display: inline;">
+                            <button type="submit" class="nav-link-button">🚪 Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a href="/Account/Login" class="nav-link">🔑 Sign In</a>
+                        <a href="/Account/Register" class="nav-link">✨ Sign Up</a>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                ✅ @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-error">
+                ❌ @TempData["ErrorMessage"]
+            </div>
+        }
+        
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 SmartClient AI - AI-Powered CRM System</p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

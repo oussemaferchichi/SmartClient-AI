@@ -1,0 +1,102 @@
+@page
+@model SmartClientAI.Pages.Clients.DetailsModel
+@{
+    ViewData["Title"] = "Client Details";
+}
+
+<div class="details-container">
+    <div class="details-header">
+        <h1>👤 Client Details</h1>
+        <div class="header-actions">
+            <a href="/Clients/Edit?id=@Model.Client.Id" class="btn-primary">✏️ Edit</a>
+            <a href="/Index" class="btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <!-- Basic Information Section -->
+        <div class="detail-section">
+            <h2>📋 Basic Information</h2>
+            <div class="detail-items">
+                <div class="detail-item">
+                    <label>Name:</label>
+                    <span>@Model.Client.Name</span>
+                </div>
+                <div class="detail-item">
+                    <label>Email:</label>
+                    <span><a href="mailto:@Model.Client.Email">@Model.Client.Email</a></span>
+                </div>
+                <div class="detail-item">
+                    <label>Phone:</label>
+                    <span>@Model.Client.Phone</span>
+                </div>
+                <div class="detail-item">
+                    <label>Company:</label>
+                    <span>@Model.Client.Company</span>
+                </div>
+                <div class="detail-item">
+                    <label>Created:</label>
+                    <span>@Model.Client.CreatedAt.ToString("MMMM dd, yyyy")</span>
+                </div>
+                <div class="detail-item">
+                    <label>Last Updated:</label>
+                    <span>@Model.Client.UpdatedAt.ToString("MMMM dd, yyyy")</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Analysis Section -->
+        <div class="detail-section ai-section">
+            <h2>🤖 AI Analysis Results</h2>
+            
+            @if (Model.Client.AiAnalysis != null)
+            {
+                <div class="detail-items">
+                    <div class="detail-item priority-item">
+                        <label>Priority Level:</label>
+                        <span class="priority-badge priority-@Model.Client.AiAnalysis.Priority?.ToLower()">
+                            @Model.Client.AiAnalysis.Priority
+                        </span>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <h3>Professional Summary</h3>
+                    <p>@Model.Client.AiAnalysis.Summary</p>
+                </div>
+
+                @if (Model.Client.AiAnalysis.Keywords != null && Model.Client.AiAnalysis.Keywords.Any())
+                {
+                    <div class="keywords-box">
+                        <h3>Extracted Keywords</h3>
+                        <div class="keywords-list">
+                            @foreach (var keyword in Model.Client.AiAnalysis.Keywords)
+                            {
+                                <span class="keyword-tag large">@keyword</span>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="no-data">No AI analysis available</p>
+            }
+        </div>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="detail-section full-width">
+        <h2>📝 Notes / CV Text</h2>
+        <div class="notes-box">
+            @if (!string.IsNullOrEmpty(Model.Client.Notes))
+            {
+                <pre>@Model.Client.Notes</pre>
+            }
+            else
+            {
+                <p class="no-data">No notes available</p>
+            }
+        </div>
+    </div>
+</div>
